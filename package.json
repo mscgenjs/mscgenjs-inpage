@@ -29,7 +29,7 @@
     "COPYING"
   ],
   "devDependencies": {
-    "c8": "11.0.0",
+    "c8": "12.0.0",
     "clean-pkg-json": "2.1.0",
     "dependency-cruiser": "18.9.0",
     "mscgenjs": "8.0.0",
@@ -37,15 +37,25 @@
     "prettier": "3.10.2",
     "upem": "11.0.3",
     "webpack": "5.113.0",
-    "webpack-cli": "7.3.1"
+    "webpack-cli": "7.3.2"
+  },
+  "overrides": {
+    "c8": {
+      "test-exclude": {
+        "glob": "^14.0.6",
+        "minimatch": "^11.0.9"
+      },
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.9"
+    }
   },
   "scripts": {
     "build": "webpack",
     "check": "run-p depcruise format:check test:cover",
-    "depcruise": "depcruise -v -- src test",
+    "depcruise": "dependency-cruiser -- src test",
     "depcruise:graph": "run-p depcruise:graph:*",
-    "depcruise:graph:html": "depcruise -T x-dot-webpage -v -- src > docs/dependencygraph.html",
-    "depcruise:graph:png": "depcruise -T dot -v -- src | dot -Gdpi=192 -T png | pngquant - > docs/dependencygraph.png",
+    "depcruise:graph:html": "dependency-cruiser -T x-dot-webpage -v -- src > docs/dependencygraph.html",
+    "depcruise:graph:png": "dependency-cruiser -T dot -v -- src | dot -Gdpi=192 -T png | pngquant - > docs/dependencygraph.png",
     "format:check": "prettier --check {src,test}/**/*.js *.{json,md} .github",
     "format": "prettier --write {src,test}/**/*.js *.{json,md} .github",
     "prepack": "clean-pkg-json --dry --keep overrides --keep resolutions | jq '.scripts = {test: \"echo for test, build and static analysis scripts: see the github repository\"}' > smaller-package.json && mv smaller-package.json package.json",
