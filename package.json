@@ -31,13 +31,13 @@
   "devDependencies": {
     "c8": "12.0.0",
     "clean-pkg-json": "2.1.0",
-    "dependency-cruiser": "18.9.0",
+    "dependency-cruiser": "18.9.1",
     "mscgenjs": "8.0.0",
     "npm-run-all2": "9.1.0",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "upem": "11.0.3",
-    "webpack": "5.113.0",
-    "webpack-cli": "7.3.2"
+    "webpack": "5.114.0",
+    "webpack-cli": "7.3.3"
   },
   "overrides": {
     "c8": {
